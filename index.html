@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Bitcoin-themed simulated portfolio dashboard">
+  <title>Blockwave — Bitcoin Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside id="sidebar">
+    <a class="brand" href="#top"><span class="brand-mark">₿</span><strong>blockwave</strong></a>
+    <p class="label">WORKSPACE</p>
+    <nav>
+      <a class="active" href="#top"><span>◫</span>Overview</a>
+      <a href="#markets"><span>◈</span>Markets</a>
+      <a href="#portfolio"><span>▤</span>Portfolio</a>
+      <a href="#activity"><span>↗</span>Activity</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="demo-card"><i></i><div><strong>Demo workspace</strong><small>Practice mode is on</small></div></div>
+      <a class="side-link" href="#about"><span>ⓘ</span>About this demo</a>
+      <div class="profile"><b>D</b><div><strong>Demo account</strong><small>Personal workspace</small></div></div>
+    </div>
+  </aside>
+
+  <main id="top">
+    <header class="topbar">
+      <button id="menu" aria-label="Toggle menu">☰</button>
+      <p>Workspace <span>/</span> <strong>Overview</strong></p>
+      <div><i></i> <small>SIMULATED DATA</small><button class="bell">♧</button><b class="avatar">D</b></div>
+    </header>
+
+    <section class="heading">
+      <div><small>MONDAY, DECEMBER 10, 2026</small><h1>Your overview</h1><p>A clear view of your practice portfolio.</p></div>
+      <button id="export">↓ <span>Export snapshot</span></button>
+    </section>
+
+    <div class="notice"><b>ⓘ</b><p><strong>Demo only.</strong> This dashboard uses sample data. No real Bitcoin is bought, sold, or stored here.</p><a href="#about">Learn more →</a></div>
+
+    <section class="stats">
+      <article><div>Demo portfolio value <em>◉</em></div><h2>$24,680<span>.50</span></h2><p><strong class="green">↗ 4.28%</strong> <small>sample change · 24h</small></p></article>
+      <article><div>Bitcoin balance <b class="coin">₿</b></div><h2>0.284 <span>BTC</span></h2><p><mark>SIMULATED</mark> <small>practice holdings</small></p></article>
+      <article><div>Demo cash <em>＄</em></div><h2>$8,240<span>.00</span></h2><p><mark>SIMULATED</mark> <small>practice funds</small></p></article>
+    </section>
+
+    <section class="columns">
+      <article class="panel" id="markets">
+        <div class="panel-head"><div class="asset-title"><b class="coin big">₿</b><div><h3>Bitcoin <small>BTC / USD</small></h3><p>Sample market view</p></div></div><button>···</button></div>
+        <div class="chart-price"><h2>$67,482<span>.18</span></h2><strong>↗ $1,248.30 (1.89%)</strong></div>
+        <div class="chart" role="img" aria-label="Illustrative Bitcoin price chart">
+          <div class="y-labels"><span>$68,000</span><span>$67,500</span><span>$67,000</span><span>$66,500</span><span>$66,000</span></div>
+          <svg viewBox="0 0 760 220" preserveAspectRatio="none">
+            <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5a623" stop-opacity=".25"/><stop offset="1" stop-color="#f5a623" stop-opacity="0"/></linearGradient></defs>
+            <path class="area" d="M0 185C30 172 38 195 70 166S112 176 145 145S190 150 220 126S260 138 300 104S340 120 380 86S420 105 460 62S500 82 540 52S580 74 620 38S680 52 760 18V220H0Z"/><path class="line" d="M0 185C30 172 38 195 70 166S112 176 145 145S190 150 220 126S260 138 300 104S340 120 380 86S420 105 460 62S500 82 540 52S580 74 620 38S680 52 760 18"/><circle cx="760" cy="18" r="5"/>
+          </svg>
+          <div class="x-labels"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span><span>Now</span></div>
+        </div>
+        <div class="chart-footer"><small>Illustrative sample chart · Not live pricing</small><div><button class="range active">1D</button><button class="range">1W</button><button class="range">1M</button><button class="range">1Y</button><button class="range">ALL</button></div></div>
+      </article>
+
+      <article class="panel actions" id="portfolio">
+        <div class="panel-head"><div><h3>Practice actions</h3><p>Try the demo controls</p></div><mark>PRACTICE</mark></div>
+        <div class="action-asset"><b class="coin big">₿</b><div><strong>Bitcoin</strong><small>BTC · Sample quote</small></div><strong>$67,482</strong></div>
+        <label for="amount">Amount to simulate</label>
+        <div class="amount"><span>$</span><input id="amount" type="number" value="250" min="1"><button id="max">MAX</button></div>
+        <p class="estimate"><span>Estimated BTC</span><strong id="btc">0.003705 BTC</strong></p>
+        <div class="buttons"><button id="buy">Simulate buy</button><button id="sell">Simulate sell</button></div>
+        <small class="action-note">These buttons only show a demo confirmation. No transaction occurs.</small>
+      </article>
+    </section>
+
+    <section class="panel activity" id="activity">
+      <div class="panel-head"><div><h3>Recent activity</h3><p>Example entries for this demo</p></div><button id="viewAll" class="text-button">View all →</button></div>
+      <div class="table-wrap"><table><thead><tr><th>ACTIVITY</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody>
+        <tr><td><b class="activity-coin">₿</b><span><strong>Practice buy</strong><small>Bitcoin · BTC</small></span></td><td>Today, 10:42 AM</td><td><strong>$250.00</strong><small>0.0037 BTC</small></td><td><mark>SIMULATED</mark></td></tr>
+        <tr><td><b class="activity-coin muted">₿</b><span><strong>Practice buy</strong><small>Bitcoin · BTC</small></span></td><td>Yesterday, 3:18 PM</td><td><strong>$125.00</strong><small>0.0019 BTC</small></td><td><mark>SIMULATED</mark></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <footer id="about"><span>Blockwave · Bitcoin practice dashboard</span><span>Demo only. No real assets, transactions, or financial advice.</span></footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
